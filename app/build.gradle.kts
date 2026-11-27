@@ -13,13 +13,13 @@ android {
         applicationId = "com.kidsmdm.browser"
         minSdk = 34
         targetSdk = 36
-        versionCode = 4
-        versionName = "0.04"
+        versionCode = 5
+        versionName = "0.05"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         ndk {
-            abiFilters += "arm64-v8a"
+            abiFilters += setOf("armeabi-v7a", "arm64-v8a", "x86_64")
         }
     }
 
