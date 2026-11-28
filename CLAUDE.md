@@ -39,9 +39,11 @@ rationale in the approved plan this was built from (ask if you need the historic
   certificate, so this app, `kids-launcher-mdm` and `kids-mdm-im` all sign with one shared Kids
   MDM release key (since v0.03, 2026-10-28 - before that, hand-built debug APKs with package
   `com.kidsmdm.browser.debug`). Shipped builds are the **release** variant, package
-  `com.kidsmdm.browser`, built and signed only by `.github/workflows/release.yml` on a pushed
-  `vX.YY` tag (secrets `RELEASE_KEYSTORE`/`RELEASE_KEYSTORE_PASSWORD`/`RELEASE_KEY_ALIAS`) - bump
-  `versionCode`/`versionName` in `app/build.gradle.kts`, push, then push the matching tag. Don't
+  `com.kidsmdm.browser`. Bump `versionCode`/`versionName` in `app/build.gradle.kts` on `main`.
+  A protected `prd-v<versionName>` tag triggers `.github/workflows/prd.yml`. The build uses
+  the repository transport secret `BROWSER_ARTIFACT_PASSPHRASE`; signing requires approval
+  in `production` and its `RELEASE_KEYSTORE` and `RELEASE_KEYSTORE_PASSWORD` secrets.
+  Leave `BROWSER_PUBLICATION_CLEARED` unset for signing verification without publication. Don't
   publish locally-built APKs. Release builds aren't debuggable, so the `run-as` trick below only
   works on a local debug build (emulator), not on an enrolled phone.
 - **MDM policy bundle** already pushed by `kids-launcher-mdm`'s `AppEnforcer.applyBrowserPolicy()`
