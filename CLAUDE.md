@@ -43,7 +43,10 @@ rationale in the approved plan this was built from (ask if you need the historic
   A protected `prd-v<versionName>` tag triggers `.github/workflows/prd.yml`. The build uses
   the repository transport secret `BROWSER_ARTIFACT_PASSPHRASE`; signing requires approval
   in `production` and its `RELEASE_KEYSTORE` and `RELEASE_KEYSTORE_PASSWORD` secrets.
-  Leave `BROWSER_PUBLICATION_CLEARED` unset for signing verification without publication. Don't
+  `BROWSER_PUBLICATION_CLEARED=true` publishes the verified `app-prd.apk`; unset it for
+  signing verification only. To retry an existing tag, use **Actions → prd APK → the tag's run
+  → Re-run all jobs**. For tags containing the manual trigger, you can also start a fresh run
+  with `gh workflow run prd.yml --ref <existing-prd-tag>`. Don't move or recreate tags. Don't
   publish locally-built APKs. Release builds aren't debuggable, so the `run-as` trick below only
   works on a local debug build (emulator), not on an enrolled phone.
 - **MDM policy bundle** already pushed by `kids-launcher-mdm`'s `AppEnforcer.applyBrowserPolicy()`
